@@ -38,7 +38,7 @@ on:
 jobs:
   calculate-versions:
     name: 'Calculate Versions and Plan'
-    runs-on: 'ubuntu-latest'
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     environment: "${{ github.event.inputs.environment || 'prod' }}"
 
     outputs:
@@ -156,7 +156,7 @@ jobs:
   test:
     name: 'Test ${{ matrix.channel }}'
     needs: 'calculate-versions'
-    runs-on: 'ubuntu-latest'
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -206,7 +206,7 @@ jobs:
   publish-preview:
     name: 'Publish preview'
     needs: ['calculate-versions', 'test', 'build-mac']
-    runs-on: 'ubuntu-latest'
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     environment: "${{ github.event.inputs.environment || 'prod' }}"
     permissions:
       contents: 'write'
@@ -278,7 +278,7 @@ jobs:
   publish-stable:
     name: 'Publish stable'
     needs: ['calculate-versions', 'test', 'publish-preview', 'build-mac']
-    runs-on: 'ubuntu-latest'
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     environment: "${{ github.event.inputs.environment || 'prod' }}"
     permissions:
       contents: 'write'
@@ -350,7 +350,7 @@ jobs:
   nightly-pr:
     name: 'Create Nightly PR'
     needs: ['publish-stable', 'calculate-versions']
-    runs-on: 'ubuntu-latest'
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     environment: "${{ github.event.inputs.environment || 'prod' }}"
     permissions:
       contents: 'write'

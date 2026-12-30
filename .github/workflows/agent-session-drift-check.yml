@@ -18,7 +18,7 @@ concurrency:
 jobs:
   check-drift:
     name: 'Check Agent Session Drift'
-    runs-on: 'ubuntu-latest'
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     if: "github.repository == 'google-gemini/gemini-cli'"
     permissions:
       contents: 'read'

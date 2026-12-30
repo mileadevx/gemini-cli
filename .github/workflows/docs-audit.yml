@@ -8,7 +8,7 @@ on:
 
 jobs:
   audit-docs:
-    runs-on: 'ubuntu-latest'
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: 'write'
       pull-requests: 'write'

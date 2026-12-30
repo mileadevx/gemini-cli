@@ -8,7 +8,7 @@ on:
 jobs:
   trigger-rebuild:
     if: "github.repository == 'google-gemini/gemini-cli'"
-    runs-on: 'ubuntu-latest'
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: 'Trigger rebuild'
         run: |

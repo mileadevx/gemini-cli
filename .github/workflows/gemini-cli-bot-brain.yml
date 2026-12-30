@@ -35,7 +35,7 @@ concurrency:
 jobs:
   reasoning:
     name: 'Brain (Reasoning Layer)'
-    runs-on: 'ubuntu-latest'
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     if: |
       github.repository == 'google-gemini/gemini-cli' && (
         github.event_name == 'schedule' ||
@@ -213,7 +213,7 @@ jobs:
   publish:
     name: 'Publish Artifacts (Archive Layer)'
     needs: 'reasoning'
-    runs-on: 'ubuntu-latest'
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     if: "github.repository == 'google-gemini/gemini-cli'"
     # The publish phase is for archiving artifacts and optionally creating PRs.
     permissions:

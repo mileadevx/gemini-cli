@@ -20,7 +20,7 @@ concurrency:
 jobs:
   build:
     if: "github.repository == 'google-gemini/gemini-cli' && !contains(github.ref_name, 'nightly')"
-    runs-on: 'ubuntu-latest'
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: 'Checkout'
         uses: 'actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8' # ratchet:actions/checkout@v5
@@ -42,7 +42,7 @@ jobs:
     environment:
       name: 'github-pages'
       url: '${{ steps.deployment.outputs.page_url }}'
-    runs-on: 'ubuntu-latest'
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     needs: 'build'
     steps:
       - name: 'Deploy to GitHub Pages'

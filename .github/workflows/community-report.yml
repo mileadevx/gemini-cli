@@ -15,7 +15,7 @@ jobs:
     name: 'Generate Report 📝'
     if: |-
       ${{ github.repository == 'google-gemini/gemini-cli' }}
-    runs-on: 'ubuntu-latest'
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       issues: 'write'
       pull-requests: 'read'

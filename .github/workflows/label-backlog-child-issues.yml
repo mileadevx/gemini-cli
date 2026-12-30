@@ -15,7 +15,7 @@ jobs:
   # Event-based: Quick reaction to new/edited issues in THIS repo
   labeler:
     if: "github.repository == 'google-gemini/gemini-cli' && github.event_name == 'issues'"
-    runs-on: 'ubuntu-latest'
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: 'Checkout'
         uses: 'actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5' # ratchet:actions/checkout@v4
@@ -37,7 +37,7 @@ jobs:
   # Scheduled/Manual: Recursive sync across multiple repos
   sync-maintainer-labels:
     if: "github.repository == 'google-gemini/gemini-cli' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')"
-    runs-on: 'ubuntu-latest'
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: 'Checkout'
         uses: 'actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5' # ratchet:actions/checkout@v4
